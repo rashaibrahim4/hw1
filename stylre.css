@@ -1,0 +1,33 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#1e73be;
+  --muted:#6b6f76;
+}
+*{box-sizing:border-box}
+body{font-family: "Segoe UI", Tahoma, Arial, sans-serif;background:var(--bg);color:#222;margin:0;padding:24px}
+.container{max-width:900px;margin:0 auto}
+header{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:18px}
+header h1{margin:0;color:var(--accent);font-size:28px}
+.subtitle{margin:6px 0 0;color:var(--muted)}
+.list-section{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(27,40,60,0.06)}
+.faculties{counter-reset:faculty;list-style:none;padding:0;margin:0}
+.faculties > li{counter-increment:faculty;margin-bottom:16px;padding:12px;border-right:4px solid transparent}
+.faculty-title{font-weight:700;color:#0b3a5a;font-size:18px;margin-bottom:8px;position:relative;padding-right:10px}
+.faculty-title::before{content:counter(faculty) ".";font-weight:700;color:var(--accent);display:inline-block;margin-left:8px}
+.departments{list-style:decimal;margin:0 0 0 18px;padding:0;color:var(--muted)}
+.departments li{padding:4px 0}
+footer{margin-top:14px;color:var(--muted);font-size:14px}
+
+/* Responsive */
+@media (max-width:600px){
+  body{padding:14px}
+  header h1{font-size:22px}
+  .list-section{padding:14px}
+}
+
+/* Print-friendly */
+@media print{
+  body{background:white}
+  .list-section{box-shadow:none}
+}
